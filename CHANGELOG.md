@@ -5,6 +5,16 @@ All notable changes to `botmaker-plugin-toolkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Added
+
+- **A window comes back after a rebind** (2026-11-28): `Modals.window(services, owner, frame, body, reopenKey)`
+  names what the window shows as it closes for a rebind (a dev Reload, a rebuilt jar), and the plugin's `reopen`
+  holders get that key on the new copy. Every `Modals.window` and `Modals.form` is handed to the host
+  (`Dialogs.keep`), so a rebind closes it before its classes go instead of leaving it to fail at its next click.
+  Needs the contract with `Dialogs.keep`.
+
 ## [0.18.0] — 2026-11-27
 
 ### Changed

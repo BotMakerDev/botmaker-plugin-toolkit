@@ -128,6 +128,20 @@ public final class Modals {
      * editor — a picker opened from a manager belongs to the manager, so it stays above it and closes with it.
      */
     public static Stage window(StudioServices services, javafx.stage.Window owner, Frame frame, Parent body) {
+        return window(services, owner, frame, body, null);
+    }
+
+    /**
+     * {@link #window(StudioServices, javafx.stage.Window, Frame, Parent)} that comes back after the host rebinds the
+     * plugin (a dev Reload, a rebuilt jar, the project's libraries changed): the host closes every toolkit window then,
+     * since its classes are about to go, and asks {@code reopenKey} what this one showed; once the same project is
+     * bound again the key reaches the plugin's {@code reopen} holders, which open it again ({@link Dialogs#keep}).
+     * Name in the key what the window was on — its view, its selection — as the plugin will read it back.
+     *
+     * @param reopenKey asked as the window closes for the rebind, on the FX thread; {@code null} closes it for good
+     */
+    public static Stage window(StudioServices services, javafx.stage.Window owner, Frame frame, Parent body,
+                               Supplier<String> reopenKey) {
         Stage stage = new Stage();
         stage.setTitle(frame.title());
         if (owner != null) stage.initOwner(owner);
@@ -144,6 +158,7 @@ public final class Modals {
                 WindowSizes.remember(frame.title(), stage.getScene().getWidth(), stage.getScene().getHeight());
             }
         });
+        if (services != null) services.dialogs().keep(stage, reopenKey);
         return stage;
     }
 
@@ -497,6 +512,7 @@ public final class Modals {
                 stage.initModality(Modality.WINDOW_MODAL);
             }
             services.theme().apply(stage);
+            services.dialogs().keep(stage, null);       // closed by a rebind, before its classes go
         }
         stage.show();
     }
