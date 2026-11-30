@@ -5,7 +5,7 @@ All notable changes to `botmaker-plugin-toolkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
-## [Unreleased]
+## [0.19.0] — 2026-11-30
 
 ### Added
 
@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   holders get that key on the new copy. Every `Modals.window` and `Modals.form` is handed to the host
   (`Dialogs.keep`), so a rebind closes it before its classes go instead of leaving it to fail at its next click.
   Needs the contract with `Dialogs.keep`.
+
+### Changed
+
+- Built against botmaker-studio-api 0.22.0 (was 0.21.0).
 
 ## [0.18.0] — 2026-11-27
 
