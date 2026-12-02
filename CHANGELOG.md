@@ -5,6 +5,13 @@ All notable changes to `botmaker-plugin-toolkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Fixed
+
+- **A touchpad pinch zooms a `GraphCanvas`** (2026-12-02): about the fingers, as the wheel zooms about the cursor;
+  the SDK's screen map ignored it before.
+
 ## [0.19.0] — 2026-11-30
 
 ### Added

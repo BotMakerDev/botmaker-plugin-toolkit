@@ -74,7 +74,8 @@ import java.util.function.Predicate;
  *       ({@link #setShowDashed}). In focus ({@link #setFocusLinks}) only the links of the card under the pointer or
  *       of the selected cards are drawn full, the solid ones when there are none, and the rest faint. A link or its
  *       label is clicked ({@link #setOnEdgeClicked}).</li>
- *   <li><b>Gestures</b>: the wheel zooms about the cursor (Shift+wheel scrolls sideways), {@link #zoomIn()} and
+ *   <li><b>Gestures</b>: the wheel zooms about the cursor and a touchpad pinch about the fingers (Shift+wheel
+ *       scrolls sideways), {@link #zoomIn()} and
  *       {@link #zoomOut()} about the middle, a right- or middle-drag pans, a right click that did not drag opens the
  *       card's or the link's menu ({@link #setMenus}), the minimap moves the view; {@link #fit()} shows everything,
  *       and a graph smaller than the view sits in its middle.</li>

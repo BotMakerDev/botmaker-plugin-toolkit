@@ -21,6 +21,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.input.ZoomEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -140,6 +141,15 @@ final class Viewport {
             wheeling = true;
             wheelRest.playFromStart();
             zoomAbout(e.getX(), e.getY(), Math.pow(ZOOM_STEP, e.getDeltaY() / NOTCH));
+            movingChanged();
+            e.consume();
+        });
+        // A touchpad's pinch zooms about the fingers, as the wheel does about the cursor (2026-12-02, the user's report).
+        scroller.addEventFilter(ZoomEvent.ZOOM, e -> {
+            if (e.getZoomFactor() <= 0 || e.getZoomFactor() == 1) return;
+            wheeling = true;
+            wheelRest.playFromStart();
+            zoomAbout(e.getX(), e.getY(), e.getZoomFactor());
             movingChanged();
             e.consume();
         });
