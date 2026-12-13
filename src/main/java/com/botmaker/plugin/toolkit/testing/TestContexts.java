@@ -10,6 +10,7 @@ import com.botmaker.plugin.api.slot.TypeRef;
 import com.botmaker.plugin.api.slot.ValueContext;
 import com.botmaker.plugin.api.source.ManagedValue;
 import com.botmaker.plugin.api.source.PluginValues;
+import com.botmaker.plugin.api.value.Expr;
 import com.botmaker.plugin.api.value.Ref;
 
 import java.lang.reflect.Executable;
@@ -286,6 +287,35 @@ public final class TestContexts {
         public void set(Object newValue) {
             this.value = newValue;
             writes++;
+        }
+
+        /**
+         * The seeded value as a plain expression, {@code Expr.of(value)}: a test of an editor that edits the
+         * expression starts from the value it was given.
+         *
+         * @throws UnsupportedOperationException when nothing of {@code type} was seeded
+         */
+        @Override
+        public <T> Expr<T> expression(Class<T> type) {
+            if (type == null || !type.isInstance(value)) {
+                throw new UnsupportedOperationException("Nothing of " + type + " was seeded.");
+            }
+            return Expr.of(type.cast(value));
+        }
+
+        /**
+         * Records what {@code edited} evaluates to, as {@link #set(Object)} does: assert on {@link #value()}. An
+         * expression that cannot be evaluated here is refused, with its reason.
+         */
+        @Override
+        public Optional<String> set(Expr<?> edited) {
+            if (edited == null) return Optional.of("No expression to write.");
+            try {
+                set(edited.value());
+            } catch (Expr.Unreadable unreadable) {
+                return Optional.of(String.valueOf(unreadable.getMessage()));
+            }
+            return Optional.empty();
         }
 
         /** What {@link #withMember} seeded for {@code set}. */

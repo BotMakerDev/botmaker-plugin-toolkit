@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **`ManagedHandle.set(services, Expr)` and `expression(services)`** (2026-12-13, plan
+  `2026-12-13-plugin-expressions.md` phase 8): a managed value built by calls is read and written as the bot writes
+  it, the holder created on the first write.
+- **`TestContexts.Recording` takes an `Expr`** (2026-12-13): `set(Expr)` records what it evaluates to, `expression`
+  gives the seeded value as `Expr.of`, so an editor that writes by expression is tested as one that wrote a value.
+
 ### Fixed
 
 - **A touchpad pinch zooms a `GraphCanvas`** (2026-12-02): about the fingers, as the wheel zooms about the cursor;

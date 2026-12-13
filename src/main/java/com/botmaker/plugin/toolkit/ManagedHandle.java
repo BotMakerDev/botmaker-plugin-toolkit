@@ -7,6 +7,7 @@ import com.botmaker.plugin.api.StudioServices;
 import com.botmaker.plugin.api.slot.ValueContext;
 import com.botmaker.plugin.api.source.ManagedMethod;
 import com.botmaker.plugin.api.source.ManagedValue;
+import com.botmaker.plugin.api.value.Expr;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -106,6 +107,30 @@ public final class ManagedHandle<T> {
                     + (value.holder() == null ? "." : " in " + value.holder() + ".java."));
         }
         return ctx.get().write(newValue);
+    }
+
+    /**
+     * Writes {@code edited}, the value as the bot writes it, creating the holder when the project has none: how a
+     * value built by calls is written, since the host refuses {@link #write} of one.
+     *
+     * @return empty when written, else the sentence to show, as {@link #write} says
+     */
+    public Optional<String> set(StudioServices services, Expr<? extends T> edited) {
+        Optional<ValueContext> ctx = openOrCreate(services);
+        if (ctx.isEmpty()) {
+            return Optional.of("This project has no " + spoken() + " value BotMaker can write"
+                    + (value.holder() == null ? "." : " in " + value.holder() + ".java."));
+        }
+        return ctx.get().set(edited);
+    }
+
+    /** The value {@code ctx} holds as the bot writes it, or empty when there is none to edit. */
+    public Optional<Expr<T>> expression(StudioServices services) {
+        try {
+            return open(services).map(ctx -> ctx.expression(value.type()));
+        } catch (RuntimeException unreadable) {
+            return Optional.empty();
+        }
     }
 
     /** The id's constant as a sentence says it: {@code …SdkValue$Id.LAUNCH_TARGETS} is {@code "launch targets"}. */
