@@ -368,7 +368,7 @@ public final class Editors {
         Pills.onOpen(pill, () -> {
             List<javafx.scene.control.MenuItem> items = new ArrayList<>();
             items.add(Pills.item("Edit values…", () -> Modals.tuple(ctx, spec.title(),
-                    labels(type, spec), numbers(ctx, type), spec.pick(), picked -> {
+                    labels(type, spec), numbers(ctx, type), spec.pick(), picker.space(), picked -> {
                         write(ctx, type, picked);
                         pill.setText(tupleLabel(ctx, type, spec));
                     })));

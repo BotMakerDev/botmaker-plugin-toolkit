@@ -60,6 +60,15 @@ public interface ScreenPicks {
     }
 
     /**
+     * The space a pick's numbers are in, as the parts it is made of, each in that space's own pixels — so the
+     * typed-values dialog previews a point where it really is. Without it the preview has only the numbers to go
+     * by, and drew {@code (10, 0)} at its far right (2026-12-14). Empty, the default, when the plugin cannot say.
+     */
+    default List<Region> space() {
+        return List.of();
+    }
+
+    /**
      * The fallback for a plugin that registered none — every pick does nothing.
      *
      * <p>It prints one line rather than throwing, because a missing registration is a plugin's own mistake

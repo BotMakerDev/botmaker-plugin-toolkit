@@ -173,7 +173,7 @@ public final class Modals {
      *              box, anything else with four numbers a rectangle in its frame
      */
     static void tuple(ValueContext ctx, String title, String[] labels, int[] initial, Editors.Pick shape,
-                      Consumer<int[]> onCommit) {
+                      List<com.botmaker.plugin.toolkit.Region> space, Consumer<int[]> onCommit) {
         String[] names = labels == null ? new String[0] : labels;
         int[] values = new int[names.length];
         for (int i = 0; i < values.length; i++) values[i] = initial != null && i < initial.length ? initial[i] : 0;
@@ -182,7 +182,7 @@ public final class Modals {
         Label readout = Styles.on(new Label(), Styles.CAPTION);
         TextField[] fields = new TextField[names.length];
         Runnable redraw = () -> {
-            drawTuple(preview, shape, values);
+            drawTuple(preview, shape, space, values);
             readout.setText(TupleFields.readout(values));
         };
 
@@ -236,13 +236,40 @@ public final class Modals {
      * The tuple to scale: a point on a grid, a size as a box, a rectangle inside a frame reaching as far as it
      * does. Drawn in fixed hues that read on both themes, since a canvas is not styled by a stylesheet.
      */
-    private static void drawTuple(javafx.scene.canvas.Canvas canvas, Editors.Pick shape, int[] v) {
+    private static void drawTuple(javafx.scene.canvas.Canvas canvas, Editors.Pick shape,
+                                  List<com.botmaker.plugin.toolkit.Region> space, int[] v) {
         javafx.scene.canvas.GraphicsContext g = canvas.getGraphicsContext2D();
         double w = canvas.getWidth();
         double h = canvas.getHeight();
         g.clearRect(0, 0, w, h);
         javafx.scene.paint.Color frame = javafx.scene.paint.Color.gray(0.5, 0.6);
         javafx.scene.paint.Color accent = javafx.scene.paint.Color.web("#3b82f6");
+        java.util.Optional<TupleFields.Fit> fitted = shape == Editors.Pick.MEASURE ? java.util.Optional.empty()
+                : TupleFields.fit(space, w, h);
+        if (fitted.isPresent()) {
+            // The space itself, part by part, and the value where it is on it.
+            TupleFields.Fit fit = fitted.get();
+            g.setStroke(frame);
+            g.setLineWidth(1);
+            for (com.botmaker.plugin.toolkit.Region part : space) {
+                g.strokeRect(fit.x(part.x()) + 0.5, fit.y(part.y()) + 0.5,
+                        part.width() * fit.scale() - 1, part.height() * fit.scale() - 1);
+            }
+            g.setStroke(accent);
+            g.setLineWidth(2);
+            if (v.length == 2) {
+                double x = fit.x(v[0]), y = fit.y(v[1]);
+                g.strokeLine(x - 8, y, x + 8, y);
+                g.strokeLine(x, y - 8, x, y + 8);
+                g.strokeOval(x - 4, y - 4, 8, 8);
+            } else if (v.length == 4) {
+                double bw = Math.max(1, v[2] * fit.scale()), bh = Math.max(1, v[3] * fit.scale());
+                g.setFill(accent.deriveColor(0, 1, 1, 0.25));
+                g.fillRect(fit.x(v[0]), fit.y(v[1]), bw, bh);
+                g.strokeRect(fit.x(v[0]), fit.y(v[1]), bw, bh);
+            }
+            return;
+        }
         g.setStroke(frame);
         g.setLineWidth(1);
         g.strokeRect(0.5, 0.5, w - 1, h - 1);

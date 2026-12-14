@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- **Edit values previews a point where it is** (2026-12-14): `ScreenPicks.space()`, a default answering empty, says
+  the parts a pick's numbers are in (a desktop's monitors); the tuple dialog draws them fitted and the point or
+  rectangle on them. Before, the preview scaled to the value's own numbers, so `(10, 0)` sat at its far right.
+
 - **A pill shows what the bot wrote by its expression** (2026-12-14, plan `2026-12-13-plugin-expressions.md` phase
   10): `Slots.raw` reads `ctx.expression(Object.class).label()`, since `ValueContext.source()` is gone; `ManagedHandle`
   and `Editors` write through `set(Object)`, which answers why not. `TestContexts.row(type, java)` answers a kept

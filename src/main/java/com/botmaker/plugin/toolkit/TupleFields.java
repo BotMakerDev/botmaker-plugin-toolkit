@@ -45,6 +45,34 @@ final class TupleFields {
         return value + Integer.signum(direction) * (shift ? 10 : 1);
     }
 
+    /**
+     * How a preview {@code width}×{@code height} shows {@code space}, the parts a pick's numbers are in (a desktop's
+     * monitors): all of them fitted whole, in proportion, centred. Empty for no space: the preview then has only the
+     * numbers to go by.
+     */
+    static Optional<Fit> fit(List<Region> space, double width, double height) {
+        if (space == null || space.isEmpty()) return Optional.empty();
+        int minX = space.stream().mapToInt(Region::x).min().orElseThrow();
+        int minY = space.stream().mapToInt(Region::y).min().orElseThrow();
+        int maxX = space.stream().mapToInt(r -> r.x() + r.width()).max().orElseThrow();
+        int maxY = space.stream().mapToInt(r -> r.y() + r.height()).max().orElseThrow();
+        double scale = Math.min((width - 2) / Math.max(1, maxX - minX), (height - 2) / Math.max(1, maxY - minY));
+        double dx = (width - (maxX - minX) * scale) / 2 - minX * scale;
+        double dy = (height - (maxY - minY) * scale) / 2 - minY * scale;
+        return Optional.of(new Fit(scale, dx, dy));
+    }
+
+    /** A space laid on a preview: a number of the space times {@code scale}, plus the offset. */
+    record Fit(double scale, double dx, double dy) {
+        double x(double spaceX) {
+            return dx + spaceX * scale;
+        }
+
+        double y(double spaceY) {
+            return dy + spaceY * scale;
+        }
+    }
+
     /** What a rectangle's four numbers imply — where it ends — or nothing for a point or a size. */
     static String readout(int[] values) {
         if (values == null || values.length != 4) return "";
