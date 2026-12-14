@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **A pill shows what the bot wrote by its expression** (2026-12-14, plan `2026-12-13-plugin-expressions.md` phase
+  10): `Slots.raw` reads `ctx.expression(Object.class).label()`, since `ValueContext.source()` is gone; `ManagedHandle`
+  and `Editors` write through `set(Object)`, which answers why not. `TestContexts.row(type, java)` answers a kept
+  expression labelled with that Java when read as an `Object` or with no value seeded, as the host does.
+
 ### Added
 
 - **`ManagedHandle.set(services, Expr)` and `expression(services)`** (2026-12-13, plan

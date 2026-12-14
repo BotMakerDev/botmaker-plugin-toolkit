@@ -98,7 +98,7 @@ public final class ManagedHandle<T> {
      * Writes {@code newValue}, creating the holder when the project has none.
      *
      * @return empty when written, else the sentence to show: no holder BotMaker can write, or the host's own
-     *         refusal of the value ({@link ValueContext#write})
+     *         refusal of the value ({@link ValueContext#set(Object)})
      */
     public Optional<String> write(StudioServices services, T newValue) {
         Optional<ValueContext> ctx = openOrCreate(services);
@@ -106,7 +106,7 @@ public final class ManagedHandle<T> {
             return Optional.of("This project has no " + spoken() + " value BotMaker can write"
                     + (value.holder() == null ? "." : " in " + value.holder() + ".java."));
         }
-        return ctx.get().write(newValue);
+        return ctx.get().set((Object) newValue);
     }
 
     /**

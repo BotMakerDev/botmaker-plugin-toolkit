@@ -175,7 +175,7 @@ public final class Editors {
             }
             if (noneLabel != null) {
                 if (!items.isEmpty()) items.add(Pills.separator());
-                items.add(Pills.item(noneLabel, () -> written(ctx, pill, noneLabel, ctx.write(noneValue))));
+                items.add(Pills.item(noneLabel, () -> written(ctx, pill, noneLabel, ctx.set(noneValue))));
             }
             return items;
         });
@@ -183,7 +183,8 @@ public final class Editors {
 
     /**
      * What a {@link #memberChoice} pill says: the constant the value names, else {@code noneLabel} for a value
-     * equal to {@code noneValue}, else the value as written or {@code prompt}.
+     * equal to {@code noneValue}, else what the host shows for the value as written, else the value read, else
+     * {@code prompt}.
      */
     static <E> String memberLabel(ValueContext ctx, ManagedSet<E> set, String prompt, String noneLabel,
                                   E noneValue) {
@@ -192,7 +193,8 @@ public final class Editors {
         if (noneLabel != null && noneValue != null && set.read(ctx).filter(noneValue::equals).isPresent()) {
             return noneLabel;
         }
-        return Slots.sourceOr(ctx, prompt);
+        if (!Slots.isEmpty(ctx)) return Slots.raw(ctx);
+        return set.read(ctx).map(String::valueOf).filter(read -> !read.isBlank()).orElse(prompt);
     }
 
     /** Relabels {@code pill} to {@code label} when the host wrote the pick, else shows why not. */

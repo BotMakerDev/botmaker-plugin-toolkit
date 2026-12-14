@@ -46,8 +46,7 @@ class ManagedHandleTest {
                 @Override public <T> Optional<T> value(Class<T> type) {
                     return type.isInstance(held) ? Optional.of(type.cast(held)) : Optional.empty();
                 }
-                @Override public void set(Object value) { held = value; }
-                @Override public String source() { return String.valueOf(held); }
+                @Override public Optional<String> set(Object value) { held = value; return Optional.empty(); }
                 @Override public StudioServices services() { return Project.this; }
             });
         }

@@ -34,10 +34,21 @@ public final class Slots {
 
     private Slots() {}
 
-    /** The Java expression the value is written as, trimmed. Never {@code null}. */
+    /**
+     * What to show for the value as it is written, trimmed: the label of the slot's expression ({@code base * 2},
+     * {@code Pictures.OK}), {@code ""} when it has none or the host reads none. Never {@code null}.
+     *
+     * <p>It read {@code ValueContext.source()}, the slot's Java, until 2026-12-14: an unreadable part is a kept
+     * expression with a label now, and no Java text reaches a plugin.
+     */
     public static String raw(ValueContext ctx) {
-        String source = ctx == null ? null : ctx.source();
-        return source == null ? "" : source.trim();
+        if (ctx == null) return "";
+        try {
+            return ctx.expression(Object.class).label().map(String::trim).orElse("");
+        } catch (RuntimeException unread) {
+            // A host that reads no expression, or a slot holding none: nothing to show.
+            return "";
+        }
     }
 
     /** Whether there is nothing there yet — a slot never filled in, or a value never set. */

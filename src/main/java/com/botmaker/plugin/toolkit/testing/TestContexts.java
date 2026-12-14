@@ -284,19 +284,25 @@ public final class TestContexts {
          * decided, rather than on a spelling this module would have had to invent.
          */
         @Override
-        public void set(Object newValue) {
+        public Optional<String> set(Object newValue) {
             this.value = newValue;
             writes++;
+            return Optional.empty();
         }
 
         /**
          * The seeded value as a plain expression, {@code Expr.of(value)}: a test of an editor that edits the
-         * expression starts from the value it was given.
+         * expression starts from the value it was given. Read as an {@code Object}, or with no value seeded, the
+         * Java this row was given is a part the host keeps as written, its {@link Expr#label} that Java: what a pill
+         * shows for what it cannot read, as the host answers.
          *
-         * @throws UnsupportedOperationException when nothing of {@code type} was seeded
+         * @throws UnsupportedOperationException when nothing of {@code type} was seeded and no Java was given
          */
         @Override
         public <T> Expr<T> expression(Class<T> type) {
+            if (type != null && !source.isBlank() && (value == null || type == Object.class)) {
+                return new Kept<>(type, source.trim(), type.isInstance(value) ? type.cast(value) : null);
+            }
             if (type == null || !type.isInstance(value)) {
                 throw new UnsupportedOperationException("Nothing of " + type + " was seeded.");
             }
@@ -311,11 +317,10 @@ public final class TestContexts {
         public Optional<String> set(Expr<?> edited) {
             if (edited == null) return Optional.of("No expression to write.");
             try {
-                set(edited.value());
+                return set((Object) edited.value());
             } catch (Expr.Unreadable unreadable) {
                 return Optional.of(String.valueOf(unreadable.getMessage()));
             }
-            return Optional.empty();
         }
 
         /** What {@link #withMember} seeded for {@code set}. */
@@ -333,7 +338,7 @@ public final class TestContexts {
             return Optional.empty();
         }
 
-        @Override
+        /** The Java this row or slot was given as written, for a test to read back; no editor sees it. */
         public String source() {
             return source;
         }
@@ -410,5 +415,34 @@ public final class TestContexts {
     /** A readable element, shown as its own {@code toString} — this module writes no Java. */
     private static SlotRun.Element element(Object value) {
         return SlotRun.Element.of(value, String.valueOf(value));
+    }
+
+    /**
+     * A part kept as written, labelled with the Java a test gave: the seeded value when there is one, and no edit,
+     * since this module reads no Java. What the host answers for an expression its grammar cannot read.
+     */
+    private record Kept<T>(Class<T> type, String text, T held) implements Expr<T> {
+
+        @Override public T value() {
+            if (held == null) throw new Unreadable(text + " has no value here", null);
+            return held;
+        }
+        @Override public Optional<String> label() { return Optional.of(text); }
+        @Override public boolean kept() { return true; }
+        @Override public List<Expr<?>> elements() { return List.of(); }
+        @Override public boolean has(Ref call) { return false; }
+        @Override public List<Expr<?>> args(Ref call) { return List.of(); }
+        @Override public Expr<T> add(Ref call, List<? extends Expr<?>> args) { throw unedited(); }
+        @Override public Expr<T> set(Ref call, List<? extends Expr<?>> args) { throw unedited(); }
+        @Override public Expr<T> remove(Ref call) { return this; }
+        @Override public Expr<T> made(Ref factory, List<? extends Expr<?>> args) { throw unedited(); }
+        @Override public <R> Expr<R> then(Ref call, List<? extends Expr<?>> args) { throw unedited(); }
+        @Override public <S> Expr<S> as(Class<S> kind) {
+            return new Kept<>(kind, text, kind.isInstance(held) ? kind.cast(held) : null);
+        }
+
+        private UnsupportedOperationException unedited() {
+            return new UnsupportedOperationException(text + " is kept as written; a test stub edits no Java.");
+        }
     }
 }

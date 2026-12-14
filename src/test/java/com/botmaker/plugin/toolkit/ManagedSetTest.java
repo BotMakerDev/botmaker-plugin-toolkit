@@ -48,8 +48,7 @@ class ManagedSetTest {
                     Object held = members.get(member);
                     return type.isInstance(held) ? Optional.of(type.cast(held)) : Optional.empty();
                 }
-                @Override public void set(Object value) { members.put(member, value); }
-                @Override public String source() { return String.valueOf(members.get(member)); }
+                @Override public Optional<String> set(Object value) { members.put(member, value); return Optional.empty(); }
                 @Override public StudioServices services() { return null; }
             });
         }
