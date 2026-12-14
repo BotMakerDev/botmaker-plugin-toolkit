@@ -5,7 +5,7 @@ All notable changes to `botmaker-plugin-toolkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
-## [Unreleased]
+## [0.20.0] — 2026-12-14
 
 ### Changed
 
@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   10): `Slots.raw` reads `ctx.expression(Object.class).label()`, since `ValueContext.source()` is gone; `ManagedHandle`
   and `Editors` write through `set(Object)`, which answers why not. `TestContexts.row(type, java)` answers a kept
   expression labelled with that Java when read as an `Object` or with no value seeded, as the host does.
+- Built against botmaker-studio-api 0.23.0 (was 0.22.0).
 
 ### Added
 
