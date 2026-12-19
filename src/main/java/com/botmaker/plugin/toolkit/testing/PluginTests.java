@@ -4,17 +4,17 @@
 package com.botmaker.plugin.toolkit.testing;
 
 import com.botmaker.plugin.api.AssistantHolder;
-import com.botmaker.plugin.api.CatalogHolder;
 import com.botmaker.plugin.api.DeclaredPlugin;
 import com.botmaker.plugin.api.EditorHolder;
 import com.botmaker.plugin.api.OverlayHolder;
+import com.botmaker.plugin.api.PaletteHolder;
 import com.botmaker.plugin.api.RunOverlayHolder;
 import com.botmaker.plugin.api.ToolbarHolder;
 import com.botmaker.plugin.api.TypeHolder;
 import com.botmaker.plugin.api.ValueHolder;
 import com.botmaker.plugin.api.assist.AssistantTool;
-import com.botmaker.plugin.api.catalog.PaletteCatalog;
 import com.botmaker.plugin.api.overlay.OverlayPart;
+import com.botmaker.plugin.api.palette.PaletteSteps;
 import com.botmaker.plugin.api.run.RunOverlayPart;
 import com.botmaker.plugin.api.slot.SlotEditor;
 import com.botmaker.plugin.api.source.ManagedValue;
@@ -100,7 +100,7 @@ public final class PluginTests {
 
     /**
      * Fails when a {@code public static final} field of {@code holder} holds what one of its holder methods gives
-     * — a type, a value, an editor, a toolbar item, an overlay part, an assistant tool, a catalog, or a list of
+     * — a type, a value, an editor, a toolbar item, an overlay part, an assistant tool, a palette, or a list of
      * them — and that method does not list it. A host takes only what the method answers, so a field written and
      * never listed is declared nowhere, and nothing else says so.
      */
@@ -128,8 +128,8 @@ public final class PluginTests {
         if (built instanceof OverlayHolder overlay) {
             gives(listed, OverlayPart.class, Collections.singletonList(overlay.overlay()));
         }
-        if (built instanceof CatalogHolder catalog) {
-            gives(listed, PaletteCatalog.class, Collections.singletonList(catalog.catalog()));
+        if (built instanceof PaletteHolder palette) {
+            gives(listed, PaletteSteps.class, Collections.singletonList(palette.palette()));
         }
         List<String> missing = new ArrayList<>();
         for (Field field : holder.getDeclaredFields()) {
