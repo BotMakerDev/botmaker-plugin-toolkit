@@ -5,7 +5,7 @@ All notable changes to `botmaker-plugin-toolkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
-## [Unreleased]
+## [0.21.0] — 2026-12-21
 
 ### Added
 
@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   in order numbering an ordered question with Clear to start over, a field for a plain value), `window(title)` the
   contract's `AskWindow` a run shows it in, which starts JavaFX in a run that has none. A value no line of text
   answers says to answer it by tool.
+
+### Changed
+
+- Built against botmaker-studio-api 0.24.0 (was 0.23.0).
 
 ## [0.20.0] — 2026-12-14
 
